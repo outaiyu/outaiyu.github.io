@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090c">
+  <title>Circle Rings Studio — Downloads</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --ink: #f3f5f9;
+      --muted: #98a2b3;
+      --subtle: #6f7887;
+      --accent: #6ea8fe;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --t: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.16) transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(1100px 620px at 8% -12%, rgba(78, 124, 255, 0.13), transparent 62%),
+        radial-gradient(900px 560px at 102% -8%, rgba(139, 92, 246, 0.08), transparent 60%);
+    }
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 32px) 80px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .brand span { color: var(--muted); font-weight: 500; }
+    .brand-mark {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      position: relative;
+      box-shadow: 0 0 0 4px rgba(110, 168, 254, 0.08);
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.9;
+    }
+    h1 {
+      margin: 26px 0 12px;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      font-weight: 760;
+    }
+    h1 .accent { color: var(--accent); }
+    .sub {
+      margin: 0 0 34px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .cards { display: grid; gap: 14px; }
+    .card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.022);
+      transition: transform var(--t), border-color var(--t), background var(--t);
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.045); }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(110, 168, 254, 0.28);
+      background: rgba(110, 168, 254, 0.1);
+      color: #bfd7ff;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+    .card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #a9c7ff;
+      background: rgba(110, 168, 254, 0.1);
+      border: 1px solid rgba(110, 168, 254, 0.2);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color var(--t), background var(--t), box-shadow var(--t);
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn.primary {
+      background: #eef2f8;
+      border-color: transparent;
+      color: #0a0c11;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .btn.primary:hover { background: #ffffff; }
+    .note {
+      margin-top: 26px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.022);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .note h3 { margin: 0 0 8px; font-size: 13px; color: #e6eefb; font-weight: 650; }
+    .note ol { margin: 0; padding-left: 18px; }
+    .note li + li { margin-top: 5px; }
+    .note strong { color: #d5deea; font-weight: 600; }
+    .foot { margin-top: 22px; font-size: 11.5px; color: var(--subtle); }
+    @media (max-width: 720px) {
+      .card { grid-template-columns: 44px minmax(0, 1fr); }
+      .card .btn { grid-column: 1 / -1; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark"></span>Circle Rings <span>Studio</span></div>
+
+    <h1>Get everything<br><span class="accent">in one place</span></h1>
+    <p class="sub">
+      Download Blender, grab the Circle Rings addon for Python, and open the HTML editor that drives the whole workflow.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="icon">B</span>
+        <div>
+          <h2>Blender</h2>
+          <p>Official downloads for Windows, macOS and Linux (3.0 or newer works with the addon).</p>
+        </div>
+        <a class="btn primary" href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">Download Blender &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="icon">PY</span>
+        <div>
+          <h2>Addon source (Python)</h2>
+          <p>The addon script itself &mdash; <code>circle_rings_blender_addon.py</code>.</p>
+        </div>
+        <a class="btn primary" href="circle_rings_blender_addon.py" download="circle_rings_blender_addon.py">Download .py</a>
+      </div>
+
+      <div class="card">
+        <span class="icon">ZP</span>
+        <div>
+          <h2>Addon package (ZIP)</h2>
+          <p>Ready-to-install bundle with the script and a short README.</p>
+        </div>
+        <a class="btn" href="circle-rings-blender-addon.zip" download="circle-rings-blender-addon.zip">Download .zip</a>
+      </div>
+
+      <div class="card">
+        <span class="icon">HT</span>
+        <div>
+          <h2>HTML editor</h2>
+          <p>The ring/point editor with the live canvas, presets, exports and appearance settings.</p>
+        </div>
+        <a class="btn" href="circle-rings.html">Open editor &rarr;</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>Installing the addon</h3>
+      <ol>
+        <li>Open Blender &rarr; <strong>Edit &rarr; Preferences &rarr; Add-ons</strong> &rarr; <strong>Install...</strong></li>
+        <li>Pick the downloaded <code>.py</code> file (or the <code>.zip</code>) and confirm.</li>
+        <li>Enable <strong>Import/Export: Circle Rings Table Importer</strong>.</li>
+        <li>In the 3D View press <strong>N</strong> and open the <strong>Circle Rings</strong> tab.</li>
+      </ol>
+    </div>
+
+    <p class="foot">
+      Manual install path on Windows:
+      <code>%APPDATA%\Blender Foundation\Blender\&lt;version&gt;\scripts\addons\circle_rings_blender_addon.py</code>
+    </p>
+  </div>
+</body>
+</html>
